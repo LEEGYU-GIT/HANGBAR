@@ -1,0 +1,24 @@
+part: footbridge
+size: 4 3 5                  # a wooden footbridge: deck, posts at the ends, a rail on both edges; x runs across the water
+legend:
+  W = Wood secondary
+  R = Wood dark
+stretch: x 1 2
+layer 0:
+WWWW
+WWWW
+WWWW
+WWWW
+WWWW
+layer 1:
+R__R
+____
+____
+____
+R__R
+layer 2:
+RRRR
+____
+____
+____
+RRRR
