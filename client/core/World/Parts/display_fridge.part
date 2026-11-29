@@ -1,0 +1,39 @@
+part: display_fridge
+size: 4 8 3                  # a glass-door display fridge 2 m tall; doors on z = 0; x runs along the wall (stretch)
+legend:
+  M = Metal dark
+  G = Glass light
+  W = Metal light
+stretch: x 1 2
+layer 0:
+MMMM
+MMMM
+MMMM
+layer 1:
+WGGG
+WWWW
+WWWW
+layer 2:
+WGGG
+WWWW
+WWWW
+layer 3:
+WGGG
+WWWW
+WWWW
+layer 4:
+WGGG
+WWWW
+WWWW
+layer 5:
+WGGG
+WWWW
+WWWW
+layer 6:
+WGGG
+WWWW
+WWWW
+layer 7:
+MMMM
+MMMM
+MMMM
