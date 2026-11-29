@@ -1,0 +1,36 @@
+part: desk
+size: 6 6 4                  # an office desk: top at 0.75 m, a monitor at the back (z = 3); the chair side is z = 0
+legend:
+  L = Metal dark
+  T = Wood secondary
+  M = DarkGlass #22282E
+layer 0:
+L____L
+______
+______
+L____L
+layer 1:
+L____L
+______
+______
+L____L
+layer 2:
+TTTTTT
+TTTTTT
+TTTTTT
+TTTTTT
+layer 3:
+______
+______
+______
+__LL__
+layer 4:
+______
+______
+______
+_MMMM_
+layer 5:
+______
+______
+______
+_MMMM_

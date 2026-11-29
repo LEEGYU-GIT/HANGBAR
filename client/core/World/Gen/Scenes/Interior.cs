@@ -20,10 +20,15 @@ public static class Interior
 {
     public const int Ceiling = 11, DoorW = 4, DoorH = 9;
 
-    public static InteriorBuilder Build(SceneContext ctx, LocalFrame f, int a0, int b0, InteriorPlan plan)
+    /// <param name="upperFloor">
+    /// Standing height of an upper storey stacked on one built before (its slab is the storey below's roof). When given,
+    /// nothing below the slab is touched; when left out, the floor is the highest ground under the plot and the gap
+    /// under the slab is filled.
+    /// </param>
+    public static InteriorBuilder Build(SceneContext ctx, LocalFrame f, int a0, int b0, InteriorPlan plan, int? upperFloor = null)
     {
         var w = ctx.World;
-        int ground = SceneTools.MaxSurface(ctx, f, a0, b0, plan.L, plan.D), roof = ground + Ceiling, parapet = roof + 2;
+        int ground = upperFloor ?? SceneTools.MaxSurface(ctx, f, a0, b0, plan.L, plan.D), roof = ground + Ceiling, parapet = roof + 2;
         uint outer = Block.Solid(ctx.ColorOf(plan.Wall), plan.Wall);
         uint plaster = Block.Solid(ctx.Colors.Light, Material.Concrete);
         uint slab = Block.Solid(ctx.ColorOf(Material.Concrete), Material.Concrete);
@@ -34,7 +39,7 @@ public static class Interior
             {
                 var (x, z) = b.W(p, q);
                 bool edge = p == 0 || q == 0 || p == plan.L - 1 || q == plan.D - 1;
-                SceneTools.Support(w, x, z, 1, 1, ground - 1, slab);
+                if (upperFloor is null) SceneTools.Support(w, x, z, 1, 1, ground - 1, slab);
                 for (int y = ground - 1; y <= parapet + 4; y++)
                 {
                     uint blk = y == ground - 1 || y == roof ? slab

@@ -89,4 +89,22 @@ public class SceneToolsTests
         Assert.Contains(ctx.Structures, s => s.Name == "doorway");
         Assert.Contains(ctx.Structures, s => s.Name == "room_storage");
     }
+
+    [Fact]
+    public void Interior_upper_storey_stacks_on_the_one_below()
+    {
+        var ctx = Flat();
+        Strata.Fill(ctx);
+        var f = new LocalFrame(0);
+        var plan = new InteriorPlan(30, 20, Material.Brick,
+            new[] { new InteriorRoom("hall", 1, 29, 1, 19, Material.Tile) }, new[] { new InteriorDoor(false, 0, 12) });
+        var low = Interior.Build(ctx, f, 80, 80, plan);
+        var high = Interior.Build(ctx, f, 80, 80, plan with { Name = "upper" }, upperFloor: low.Floor + Interior.Ceiling + 1);
+        // the lower room keeps its 11 free blocks; its roof is the upper storey's floor slab
+        for (int up = 0; up < 11; up++) Assert.False(Block.IsSolid(ctx.World.Get(90, low.Floor + up, 85)));
+        Assert.True(Block.IsSolid(ctx.World.Get(90, low.Floor + 11, 85)));
+        Assert.Equal(low.Floor + 12, high.Floor);
+        for (int up = 0; up < 11; up++) Assert.False(Block.IsSolid(ctx.World.Get(90, high.Floor + up, 85)));
+        Assert.True(Block.IsSolid(ctx.World.Get(90, high.Floor + 11, 85)));
+    }
 }
