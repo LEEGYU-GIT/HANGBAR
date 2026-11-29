@@ -38,6 +38,6 @@ public class SceneTests
     public void Only_the_part_one_scenes_are_built()
     {
         var built = Enum.GetValues<Scene>().Where(Scenes.IsBuilt).ToHashSet();
-        Assert.True(built.SetEquals(new[] { Scene.Beach, Scene.Pool, Scene.House, Scene.Mountain, Scene.Meadow, Scene.Farm, Scene.CountryRoad, Scene.Boulevard, Scene.Alley, Scene.RiverLake, Scene.Forest, Scene.Park, Scene.Downtown, Scene.Residential, Scene.Cafe, Scene.Shop, Scene.Office }), string.Join(",", built));
+        Assert.True(built.SetEquals(new[] { Scene.Beach, Scene.Pool, Scene.House, Scene.Mountain, Scene.Meadow, Scene.Farm, Scene.CountryRoad, Scene.Boulevard, Scene.Alley, Scene.RiverLake, Scene.Forest, Scene.Park, Scene.Downtown, Scene.Residential, Scene.Cafe, Scene.Shop, Scene.Office, Scene.SubwayStation }), string.Join(",", built));
     }
 }

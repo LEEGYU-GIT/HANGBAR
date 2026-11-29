@@ -1,0 +1,18 @@
+part: turnstile
+size: 6 4 2                  # a ticket gate cabinet 1 m tall; x runs along the passage, lanes go between cabinets
+legend:
+  C = Metal light
+  T = Metal dark
+  R = Metal accent
+layer 0:
+CCCCCC
+CCCCCC
+layer 1:
+CCCCCC
+CCCCCC
+layer 2:
+CCCCCC
+CCCCCC
+layer 3:
+TRTTTT
+TRTTTT
