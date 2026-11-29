@@ -1,0 +1,12 @@
+part: log
+size: 8 2 2                  # a fallen log; x runs along the trunk, pale rings at the ends
+legend:
+  B = Wood dark
+  R = Wood light
+stretch: x 1 6
+layer 0:
+RBBBBBBR
+RBBBBBBR
+layer 1:
+RBBBBBBR
+RBBBBBBR

@@ -44,7 +44,7 @@ public static class Scenes
     };
 
     /// <summary>Whether <see cref="Create"/> can build this scene yet (part 1: four of the nineteen).</summary>
-    public static bool IsBuilt(Scene s) => s is Scene.Beach or Scene.Pool or Scene.House or Scene.Mountain or Scene.Meadow or Scene.Farm or Scene.CountryRoad or Scene.Boulevard or Scene.Alley or Scene.RiverLake;
+    public static bool IsBuilt(Scene s) => s is Scene.Beach or Scene.Pool or Scene.House or Scene.Mountain or Scene.Meadow or Scene.Farm or Scene.CountryRoad or Scene.Boulevard or Scene.Alley or Scene.RiverLake or Scene.Forest;
 
     /// <summary>"beach", "Pool", … (case ignored); null when unknown.</summary>
     public static Scene? FromName(string name) => Enum.TryParse<Scene>(name, true, out var s) && Enum.IsDefined(s) ? s : null;
@@ -61,6 +61,7 @@ public static class Scenes
         Scene.Boulevard => new BoulevardScene(),
         Scene.Alley => new AlleyScene(),
         Scene.RiverLake => new RiverLakeScene(),
+        Scene.Forest => new ForestScene(),
         _ => throw new NotSupportedException($"scene {s} is not built yet"),
     };
 }

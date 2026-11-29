@@ -1,0 +1,32 @@
+part: tent
+size: 7 4 6                  # an A-frame tent: cloth sides to a ridge, closed back, open front (z = 0)
+legend:
+  C = Cloth accent
+layer 0:
+C.....C
+C.....C
+C.....C
+C.....C
+C.....C
+CCCCCCC
+layer 1:
+_C...C_
+_C...C_
+_C...C_
+_C...C_
+_C...C_
+_CCCCC_
+layer 2:
+__C.C__
+__C.C__
+__C.C__
+__C.C__
+__C.C__
+__CCC__
+layer 3:
+___C___
+___C___
+___C___
+___C___
+___C___
+___C___

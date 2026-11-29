@@ -1,0 +1,97 @@
+part: ruined_cabin
+size: 12 8 10                # a roofless log cabin: stone footing, doorway (z = 0, x 5-6), windows, two beams; placed with blocks missing
+legend:
+  F = Stone dark
+  P = Wood secondary
+  W = Wood primary
+  D = Wood dark
+  B = Wood dark
+anchor: door 5 1 0
+layer 0:
+FFFFFFFFFFFF
+FPPPPPPPPPPF
+FPPPPPPPPPPF
+FPPPPPPPPPPF
+FPPPPPPPPPPF
+FPPPPPPPPPPF
+FPPPPPPPPPPF
+FPPPPPPPPPPF
+FPPPPPPPPPPF
+FFFFFFFFFFFF
+layer 1:
+DWWWW..WWWWD
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+DWWWWWWWWWWD
+layer 2:
+DWWWW..WWWWD
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+DWWWWWWWWWWD
+layer 3:
+DWWWW..WWWWD
+W..........W
+W..........W
+W..........W
+............
+............
+W..........W
+W..........W
+W..........W
+DWW..WWWWWWD
+layer 4:
+DWWWW..WWWWD
+W..........W
+W..........W
+W..........W
+............
+............
+W..........W
+W..........W
+W..........W
+DWW..WWWWWWD
+layer 5:
+DWWWWWWWWWWD
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+DWWWWWWWWWWD
+layer 6:
+DWWWWWWWWWWD
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+W..........W
+DWWWWWWWWWWD
+layer 7:
+___B____B___
+___B____B___
+___B____B___
+___B____B___
+___B____B___
+___B____B___
+___B____B___
+___B____B___
+___B____B___
+___B____B___
