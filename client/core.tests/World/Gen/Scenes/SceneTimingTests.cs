@@ -28,6 +28,7 @@ public class SceneTimingTests
     [InlineData(Scene.Shop)]
     [InlineData(Scene.Office)]
     [InlineData(Scene.SubwayStation)]
+    [InlineData(Scene.TrainStation)]
     public void Generates_within_three_seconds(Scene s)
     {
         long ms = SceneKit.GenerationMilliseconds(s);
