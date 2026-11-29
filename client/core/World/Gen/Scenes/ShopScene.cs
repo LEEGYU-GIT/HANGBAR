@@ -69,9 +69,9 @@ public sealed class ShopScene : IScene
         shop.Furn("bookshelf", 2, FloorQ + 3, 1, 0);
         shop.Furn("bookshelf", L - 4, FloorQ + 3, -1, 0);
         uint wall = Block.Solid(ctx.ColorOf(Material.Concrete), Material.Concrete);
-        for (int p = 36; p <= 54; p++)
+        for (int p = 44; p < L - 1; p++)
             for (int y = _floor; y < _floor + 11; y++) shop.Set(p, y, D - 1, wall);
-        _mural = shop.Mural(false, D - 1, 40, 50, 0, -1, height: 8);
+        _mural = shop.Mural(false, D - 1, 47, 57, 0, -1, height: 8);
 
         Landmark(ctx, shop);
         foreach (var (a, wa) in new[] { (_a0 - 42, 34), (_a0 + L + 8, 34) })
@@ -84,7 +84,7 @@ public sealed class ShopScene : IScene
             if (r is >= 0.5 and < 0.5 + 1.0 / 90) return new Prop(PropKind.Bush, x, z, 0.8f, ctx.Colors.Accent);
             return null;
         }, margin: 3);
-        _target = Center(Door + 2, FridgeQ - 2, _floor + 5);
+        _target = Center(Door, FridgeQ - 2, _floor + 5);
     }
 
     void Landmark(SceneContext ctx, InteriorBuilder shop)
@@ -131,7 +131,8 @@ public sealed class ShopScene : IScene
 
     public SceneView View(SceneContext ctx)
     {
-        var (sx, sz) = _f.W(_a0 + Door + 2, _b0 + 2);
+        // the start: in the middle aisle a little inside, off the doorway's line, so the camera stays indoors behind it
+        var (sx, sz) = _f.W(_a0 + 24, _b0 + 12);
         var spawn = new BlockPos(sx, _floor, sz);
         return new SceneView(spawn, _target, _mural is { } m ? new[] { m } : Array.Empty<MuralSpot>());
     }

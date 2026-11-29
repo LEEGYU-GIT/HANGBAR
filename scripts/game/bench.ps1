@@ -1,6 +1,6 @@
 param(
   [string]$Photo = "",
-  [ValidateSet("", "beach", "pool", "house", "mountain")][string]$Scene = "",
+  [ValidateSet("", "beach", "pool", "house", "mountain", "meadow", "farm", "countryroad", "boulevard", "alley", "riverlake", "forest", "park", "downtown", "residential", "cafe", "shop", "office", "subwaystation", "trainstation")][string]$Scene = "",
   [int]$Seconds = 30,
   [ValidateSet("low", "medium")][string]$Quality = "medium",
   [string]$Out = ""

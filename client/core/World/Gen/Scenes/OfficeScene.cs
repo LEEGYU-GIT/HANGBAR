@@ -124,7 +124,7 @@ public sealed class OfficeScene : IScene
             for (int y = _floor + 2; y <= _floor + 10; y++) g.Set(p, y, 1, p is 11 or 28 || y == _floor + 2 || y == _floor + 10 ? frame : screen);
         ctx.Landmark = new Landmark("screen", Center(20, 1, _floor + 6));
         foreach (int q in new[] { 9, 17, 25 })
-            foreach (int p in new[] { 4, 12, 20, 28 })
+            foreach (int p in new[] { 11, 18, 25, 32 })
             {
                 g.Furn("desk", p, q, 0, 1);
                 g.Furn("chair", p + 1, q + 4, 0, -1);
@@ -160,7 +160,7 @@ public sealed class OfficeScene : IScene
         g.Furn("lectern", 18, 4, 0, 1);
         ctx.Landmark = new Landmark("blackboard", Center(20, 1, _floor + 6));
         foreach (int q in new[] { 10, 16, 22, 28 })
-            foreach (int p in new[] { 4, 11, 18, 25, 32 })
+            foreach (int p in new[] { 11, 17, 23, 29, 35 })
             {
                 g.Furn("school_desk", p, q, 0, 1);
                 g.Furn("chair", p + 1, q + 3, 0, -1);
@@ -194,7 +194,8 @@ public sealed class OfficeScene : IScene
 
     public SceneView View(SceneContext ctx)
     {
-        var (sx, sz) = _f.W(_a0 + 3, _b0 + D - 3);
+        // the start: the aisle along the left wall, toward the back, so the camera has room behind it
+        var (sx, sz) = _f.W(_a0 + 6, _b0 + 24);
         var spawn = new BlockPos(sx, _floor, sz);
         return new SceneView(spawn, _target, _mural is { } m ? new[] { m } : Array.Empty<MuralSpot>());
     }

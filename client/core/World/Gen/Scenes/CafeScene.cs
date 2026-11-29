@@ -89,9 +89,9 @@ public sealed class CafeScene : IScene
         cafe.Furn("bookshelf", L - 4, HallQ + 4, -1, 0);
         // the photo's stretch of the back wall is plain brick, not window
         uint brick = Block.Solid(ctx.ColorOf(Material.Brick), Material.Brick);
-        for (int p = 22; p <= 38; p++)
+        for (int p = 40; p < L - 1; p++)
             for (int y = _floor; y < _floor + 11; y++) cafe.Set(p, y, D - 1, brick);
-        _mural = cafe.Mural(false, D - 1, 24, 34, 0, -1, height: 8);
+        _mural = cafe.Mural(false, D - 1, 43, 53, 0, -1, height: 8);
 
         BuildTerrace(ctx, cafe);
         // plain neighbours along the street on either side, and a lawn with a few trees behind
@@ -105,7 +105,7 @@ public sealed class CafeScene : IScene
             if (r is >= 0.5 and < 0.5 + 1.0 / 90) return new Prop(PropKind.Bush, x, z, 0.8f, ctx.Colors.Accent);
             return null;
         }, margin: 3);
-        _target = Center(CounterP + 6, CounterQ + 1, _floor + 5);
+        _target = Center(CounterP + 8, CounterQ - 1, _floor + 5);
     }
 
     void BuildTerrace(SceneContext ctx, InteriorBuilder cafe)
@@ -166,7 +166,8 @@ public sealed class CafeScene : IScene
 
     public SceneView View(SceneContext ctx)
     {
-        var (sx, sz) = _f.W(_a0 + 2, _b0 + 2);
+        // the start: the hall's back strip between the tables and the counter, so the camera has room behind it
+        var (sx, sz) = _f.W(_a0 + 7, _b0 + 19);
         var spawn = new BlockPos(sx, _floor, sz);
         return new SceneView(spawn, _target, _mural is { } m ? new[] { m } : Array.Empty<MuralSpot>());
     }
