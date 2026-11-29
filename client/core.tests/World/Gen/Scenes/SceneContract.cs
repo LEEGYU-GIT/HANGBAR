@@ -47,6 +47,12 @@ public abstract class SceneContract
     }
 
     [Fact]
+    public void Mural_hangs_on_one_of_the_scene_spots() =>
+        // the fallback wall is the safety net, not the plan: the scene's own spot should work for its usual seed
+        Assert.False((World.Mural.Width, World.Mural.Height) == (HiddenMural.FallbackWidth, HiddenMural.FallbackHeight) && !World.Mural.Framed,
+            "the mural fell back to the free-standing wall");
+
+    [Fact]
     public void Two_seeds_differ()
     {
         var a = World;

@@ -1,0 +1,195 @@
+part: watermill
+size: 14 17 10               # a closed mill house (x 0-11) and a water wheel on its river side (x 12-13)
+legend:
+  S = Stone light
+  W = Wood secondary
+  D = Wood dark
+  G = DarkGlass #2E3A44
+  R = Wood accent
+layer 0:
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+SSSSSSSSSSSS__
+layer 1:
+SSSSDDDDSSSS__
+S__________S__
+S__________SDD
+S__________SDD
+S__________SDD
+S__________SDD
+S__________SDD
+S__________SDD
+S__________S__
+SSSSSSSSSSSS__
+layer 2:
+SSSSDDDDSSSS__
+S__________SDD
+S__________S__
+S__________S__
+S__________SWW
+S__________SWW
+S__________S__
+S__________S__
+S__________SDD
+SSSSSSSSSSSS__
+layer 3:
+SSSSDDDDSSSSDD
+S__________SDD
+S__________S__
+S__________S__
+S__________SWW
+S__________SWW
+S__________S__
+S__________S__
+S__________SDD
+SSSSSSSSSSSSDD
+layer 4:
+WWWWDDDDWWWWDD
+W__________W__
+W__________W__
+W__________W__
+W__________WWW
+W__________WWW
+W__________W__
+W__________W__
+W__________W__
+WWWWWWWWWWWWDD
+layer 5:
+WWWWDDDDWWWWDD
+W__________WWW
+W__________WWW
+W__________WWW
+W__________WWW
+W__________WWW
+W__________WWW
+W__________WWW
+W__________WWW
+WWWWWWWWWWWWDD
+layer 6:
+WWWWDDDDWWWWDD
+W__________W__
+W__________W__
+G__________G__
+G__________GWW
+G__________GWW
+G__________G__
+W__________W__
+W__________W__
+WWWWWWWWWWWWDD
+layer 7:
+WWWWDDDDWWWWDD
+W__________WDD
+W__________W__
+G__________G__
+G__________GWW
+G__________GWW
+G__________G__
+W__________W__
+W__________WDD
+WWWWWWWWWWWWDD
+layer 8:
+WWWWDDDDWWWW__
+W__________WDD
+W__________W__
+G__________G__
+G__________GWW
+G__________GWW
+G__________G__
+W__________W__
+W__________WDD
+WWWWWWWWWWWW__
+layer 9:
+WWWWWWWWWWWW__
+W__________W__
+W__________WDD
+W__________WDD
+W__________WDD
+W__________WDD
+W__________WDD
+W__________WDD
+W__________W__
+WWWWWWWWWWWW__
+layer 10:
+WWWWWWWWWWWW__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+WWWWWWWWWWWW__
+layer 11:
+WWWWWWWWWWWW__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+WWWWWWWWWWWW__
+layer 12:
+WWWWWWWWWWWW__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+W__________W__
+WWWWWWWWWWWW__
+layer 13:
+______________
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+______________
+layer 14:
+______________
+______________
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+______________
+______________
+layer 15:
+______________
+______________
+______________
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+______________
+______________
+______________
+layer 16:
+______________
+______________
+______________
+______________
+RRRRRRRRRRRR__
+RRRRRRRRRRRR__
+______________
+______________
+______________
+______________

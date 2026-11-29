@@ -19,6 +19,7 @@ public class SceneTimingTests
     [InlineData(Scene.CountryRoad)]
     [InlineData(Scene.Boulevard)]
     [InlineData(Scene.Alley)]
+    [InlineData(Scene.RiverLake)]
     public void Generates_within_three_seconds(Scene s)
     {
         long ms = SceneKit.GenerationMilliseconds(s);
