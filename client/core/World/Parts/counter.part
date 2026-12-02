@@ -1,0 +1,28 @@
+part: counter
+size: 12 5 3                 # a service counter: panelled front (z = 0), stone top, a till and a glass cake case on top
+legend:
+  F = Wood accent
+  C = Wood dark
+  T = Stone light
+  R = Metal dark
+  G = Glass light
+layer 0:
+FFFFFFFFFFFF
+CCCCCCCCCCCC
+CCCCCCCCCCCC
+layer 1:
+FFFFFFFFFFFF
+CCCCCCCCCCCC
+CCCCCCCCCCCC
+layer 2:
+FFFFFFFFFFFF
+CCCCCCCCCCCC
+CCCCCCCCCCCC
+layer 3:
+TTTTTTTTTTTT
+TTTTTTTTTTTT
+TTTTTTTTTTTT
+layer 4:
+______GGGG__
+__R___GGGG__
+____________

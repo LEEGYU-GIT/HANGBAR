@@ -35,9 +35,9 @@ public class SceneTests
     }
 
     [Fact]
-    public void Only_the_part_one_scenes_are_built()
+    public void All_nineteen_scenes_are_built()
     {
         var built = Enum.GetValues<Scene>().Where(Scenes.IsBuilt).ToHashSet();
-        Assert.True(built.SetEquals(new[] { Scene.Beach, Scene.Pool, Scene.House, Scene.Mountain }), string.Join(",", built));
+        Assert.True(built.SetEquals(Enum.GetValues<Scene>()), string.Join(",", built));
     }
 }

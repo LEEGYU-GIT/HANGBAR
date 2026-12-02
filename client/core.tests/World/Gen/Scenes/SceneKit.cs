@@ -129,4 +129,42 @@ public static class SceneKit
         double d = Math.Abs(a - b) % 360;
         return d > 180 ? 360 - d : d;
     }
+
+    /// <summary>
+    /// Whether a player standing at <paramref name="from"/> can get out of <paramref name="box"/>: walking, jumping up
+    /// to <paramref name="jump"/> blocks, dropping any height (the game's jump is about 1.08 m, four blocks).
+    /// </summary>
+    public static bool CanClimbOut(GeneratedWorld g, BlockPos from, PlacedPart box, int jump = 4)
+    {
+        var w = g.World;
+        var seen = new HashSet<BlockPos> { from };
+        var queue = new Queue<BlockPos>();
+        queue.Enqueue(from);
+        while (queue.Count > 0)
+        {
+            var p = queue.Dequeue();
+            if (p.X < box.Min.X || p.X > box.Max.X || p.Z < box.Min.Z || p.Z > box.Max.Z) return true;
+            foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+            {
+                int nx = p.X + dx, nz = p.Z + dz;
+                if (nx < 0 || nz < 0 || nx >= N || nz >= N) continue;
+                for (int y = p.Y + jump; y >= 1; y--)
+                {
+                    if (!Walkability.IsStandable(w, nx, y, nz)) continue;
+                    if (y > p.Y && Enumerable.Range(p.Y, y - p.Y + Walkability.Headroom).Any(k => Block.IsSolid(w.Get(p.X, k, p.Z)))) continue;
+                    var q = new BlockPos(nx, y, nz);
+                    if (seen.Add(q)) queue.Enqueue(q);
+                }
+            }
+        }
+        return false;
+    }
+
+    /// <summary>Whether two worlds differ the way the scene contract asks: ground or structure positions by 30% or more.</summary>
+    public static bool Differ(GeneratedWorld a, GeneratedWorld b)
+    {
+        var spots = b.Structures.Select(s => s.Min).ToHashSet();
+        double moved = a.Structures.Count == 0 ? 1 : a.Structures.Count(s => !spots.Contains(s.Min)) / (double)a.Structures.Count;
+        return SurfaceDifference(a, b) >= 0.3 || moved >= 0.3;
+    }
 }

@@ -7,7 +7,7 @@ namespace Inpc.Game;
 
 /// <summary>
 /// Root of the 3D world (design §6-3): photo → file map → voxel world → one mesh and collider per chunk.
-/// User args after "--": --photo=PATH, --scene=beach|pool|house|mountain (v2 generator; without it the G0 world),
+/// User args after "--": --photo=PATH, --scene=NAME (one of the 19 v2 scenes, e.g. beach, forest, downtown, trainstation; without it the G0 world),
 /// --quality=low|medium, --bench=SECONDS, --shots=DIR, --out=FILE.
 /// </summary>
 public partial class WorldRoot : Node3D

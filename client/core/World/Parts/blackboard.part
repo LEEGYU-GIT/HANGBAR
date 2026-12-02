@@ -1,0 +1,24 @@
+part: blackboard
+size: 20 9 1                 # a green board in a wooden frame with a chalk ledge (layer 0); hung flat on a wall
+legend:
+  F = Wood dark
+  B = Stone #2F4F3A
+  C = Wood light
+layer 0:
+_CCCCCCCCCCCCCCCCCC_
+layer 1:
+FFFFFFFFFFFFFFFFFFFF
+layer 2:
+FBBBBBBBBBBBBBBBBBBF
+layer 3:
+FBBBBBBBBBBBBBBBBBBF
+layer 4:
+FBBBBBBBBBBBBBBBBBBF
+layer 5:
+FBBBBBBBBBBBBBBBBBBF
+layer 6:
+FBBBBBBBBBBBBBBBBBBF
+layer 7:
+FBBBBBBBBBBBBBBBBBBF
+layer 8:
+FFFFFFFFFFFFFFFFFFFF

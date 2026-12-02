@@ -1,0 +1,25 @@
+part: lectern
+size: 4 5 3                  # a teacher's lectern; z = 0 faces the class
+legend:
+  W = Wood dark
+  T = Wood light
+layer 0:
+WWWW
+WWWW
+WWWW
+layer 1:
+WWWW
+WWWW
+WWWW
+layer 2:
+WWWW
+WWWW
+WWWW
+layer 3:
+____
+WWWW
+WWWW
+layer 4:
+____
+____
+TTTT

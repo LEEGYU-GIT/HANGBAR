@@ -14,6 +14,21 @@ public class SceneTimingTests
     [InlineData(Scene.Beach)]
     [InlineData(Scene.Pool)]
     [InlineData(Scene.House)]
+    [InlineData(Scene.Meadow)]
+    [InlineData(Scene.Farm)]
+    [InlineData(Scene.CountryRoad)]
+    [InlineData(Scene.Boulevard)]
+    [InlineData(Scene.Alley)]
+    [InlineData(Scene.RiverLake)]
+    [InlineData(Scene.Forest)]
+    [InlineData(Scene.Park)]
+    [InlineData(Scene.Downtown)]
+    [InlineData(Scene.Residential)]
+    [InlineData(Scene.Cafe)]
+    [InlineData(Scene.Shop)]
+    [InlineData(Scene.Office)]
+    [InlineData(Scene.SubwayStation)]
+    [InlineData(Scene.TrainStation)]
     public void Generates_within_three_seconds(Scene s)
     {
         long ms = SceneKit.GenerationMilliseconds(s);

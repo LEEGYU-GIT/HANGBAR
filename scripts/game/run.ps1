@@ -1,6 +1,6 @@
 param(
   [string]$Photo = "",
-  [ValidateSet("", "beach", "pool", "house", "mountain")][string]$Scene = "",   # v2 scene; empty = the G0 world
+  [ValidateSet("", "beach", "pool", "house", "mountain", "meadow", "farm", "countryroad", "boulevard", "alley", "riverlake", "forest", "park", "downtown", "residential", "cafe", "shop", "office", "subwaystation", "trainstation")][string]$Scene = "",   # v2 scene; empty = the G0 world
   [ValidateSet("low", "medium")][string]$Quality = "medium",
   [string[]]$Extra = @(),          # more user args, e.g. "--bench=30"
   [string[]]$GodotArgs = @()       # engine args before "--", e.g. "--resolution","1920x1080"

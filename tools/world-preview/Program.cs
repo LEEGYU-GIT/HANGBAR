@@ -3,13 +3,13 @@ using Hangbar.Core.World.Gen;
 using WorldPreview;
 
 // world-preview: pictures of the v2 generator's worlds for checking without the game.
-//   dotnet run --project tools/world-preview -- --scene=mountain|beach|pool|house|all [--photo=photo.ppm] [--seed=N] --out=FOLDER
+//   dotnet run --project tools/world-preview -- --scene=NAME|all [--photo=photo.ppm] [--seed=N] --out=FOLDER
 // Prints one stats line per scene; never prints the photo's name or path.
 
 var args2 = args.Where(a => a.StartsWith("--") && a.Contains('=')).ToDictionary(a => a[2..a.IndexOf('=')], a => a[(a.IndexOf('=') + 1)..]);
 if (!args2.TryGetValue("out", out var outDir) || !args2.TryGetValue("scene", out var sceneArg))
 {
-    Console.Error.WriteLine("usage: world-preview --scene=mountain|beach|pool|house|all [--photo=photo.ppm] [--seed=N] --out=FOLDER");
+    Console.Error.WriteLine("usage: world-preview --scene=NAME|all [--photo=photo.ppm] [--seed=N] --out=FOLDER");
     return 2;
 }
 

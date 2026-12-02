@@ -1,0 +1,49 @@
+part: shop_shelf
+size: 12 8 4                 # a double-sided shop shelf 2 m tall: spine, three boards, goods both sides; x runs along the aisle (stretch)
+legend:
+  M = Metal dark
+  S = Metal light
+  A = Cloth accent
+  B = Cloth primary
+  C = Cloth secondary
+stretch: x 1 10
+layer 0:
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+layer 1:
+SSSSSSSSSSSS
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+SSSSSSSSSSSS
+layer 2:
+MCA_BBCC_ABM
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+MCA_BBCC_ABM
+layer 3:
+MA_BCCA_BBCM
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+MA_BCCA_BBCM
+layer 4:
+SSSSSSSSSSSS
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+SSSSSSSSSSSS
+layer 5:
+MCAAB_CCAA_M
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+MCAAB_CCAA_M
+layer 6:
+MABB_CAAB_CM
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+MABB_CAAB_CM
+layer 7:
+SSSSSSSSSSSS
+MMMMMMMMMMMM
+MMMMMMMMMMMM
+SSSSSSSSSSSS

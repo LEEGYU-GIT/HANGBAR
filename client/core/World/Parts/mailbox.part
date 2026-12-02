@@ -1,0 +1,15 @@
+part: mailbox
+size: 2 5 1                  # a wooden post with a mailbox on top; x 1 is the box's front
+legend:
+  P = Wood dark
+  B = Metal accent
+layer 0:
+P_
+layer 1:
+P_
+layer 2:
+P_
+layer 3:
+BB
+layer 4:
+BB
