@@ -48,4 +48,16 @@ public class SubwayStationSceneTests : SceneContract
             Assert.True(rails >= 100, $"the track at {t.Min} has {rails} rail blocks");
         }
     }
+
+    [Fact]
+    public void Different_seeds_give_different_stations()
+    {
+        // every pair of eight seeds differs by the contract's measure, not just seeds 7 and 8
+        var worlds = Enumerable.Range(1, 8).Select(s => SceneKit.Make(Kind, (ulong)s)).ToList();
+        var same = new List<string>();
+        for (int i = 0; i < worlds.Count; i++)
+            for (int j = i + 1; j < worlds.Count; j++)
+                if (!SceneKit.Differ(worlds[i], worlds[j])) same.Add($"{i + 1}-{j + 1}");
+        Assert.True(same.Count == 0, $"too alike: {string.Join(" ", same)}");
+    }
 }

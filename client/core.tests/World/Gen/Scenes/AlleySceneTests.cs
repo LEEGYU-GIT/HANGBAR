@@ -24,4 +24,22 @@ public class AlleySceneTests : SceneContract
     [Fact]
     public void Small_house_can_be_entered() =>
         Assert.Contains(World.Structures, s => s.Name == "room_back_room");
+
+    [Fact]
+    public void The_well_can_be_climbed_out_of()
+    {
+        // someone who jumps into the well gets out again with an ordinary jump
+        int wells = 0;
+        for (ulong seed = 1; seed <= 30; seed++)
+        {
+            var g = SceneKit.Make(Kind, seed);
+            if (g.Landmark.Name != "well") continue;
+            wells++;
+            var box = g.Structures.Single(s => s.Name == "well");
+            int cx = (box.Min.X + box.Max.X) / 2, cz = (box.Min.Z + box.Max.Z) / 2;
+            int y = Enumerable.Range(1, 150).First(k => Walkability.IsStandable(g.World, cx, k, cz));
+            Assert.True(SceneKit.CanClimbOut(g, new BlockPos(cx, y, cz), box), $"seed {seed}: no way out of the well");
+        }
+        Assert.True(wells > 0, "no well among seeds 1-30");
+    }
 }

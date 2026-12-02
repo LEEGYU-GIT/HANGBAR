@@ -18,6 +18,12 @@ public sealed class SubwayStationScene : IScene
 
     LocalFrame _f;
     bool _island;
+    int _da, _db;   // the seed's shift of the whole station along the tracks (a) and across them (b)
+
+    (int X, int Z) W(int a, int b) => _f.W(a + _da, b + _db);
+    int I(int a, int b) => _f.I(a + _da, b + _db);
+    PlacedPart Box(string name, int a0, int b0, int wa, int wb, int y0, int y1) => _f.Box(name, a0 + _da, b0 + _db, wa, wb, y0, y1);
+    BlockPos Origin(int a0, int b0, int wa, int wb, int y) => _f.Origin(a0 + _da, b0 + _db, wa, wb, y);
     RoadInfo _road = null!;
     BlockPos _target;
     int _spawnB;
@@ -27,14 +33,15 @@ public sealed class SubwayStationScene : IScene
         var rng = ctx.Rng;
         _f = new LocalFrame(rng.NextInt(0, 4));
         _island = rng.Next() < 0.5;
+        _da = rng.NextInt(-12, 7); _db = rng.NextInt(-4, 9);
         Array.Fill(ctx.Surface, Ground);
         for (int i = 0; i < N * N; i++) { ctx.NoCaves[i] = true; ctx.TopMaterial[i] = Material.Grass; }
-        _road = Streets.Road(ctx, _f, 0, N, 156, 2, 6);
+        _road = Streets.Road(ctx, _f, 0, N, 156 + _db, 2, 6);
         // a small paved square where the ramp comes up
         for (int b = 18; b < 34; b++)
             for (int a = ExitA - 10; a < ExitA + ExitW + 10; a++)
             {
-                int i = _f.I(a, b);
+                int i = I(a, b);
                 ctx.TopMaterial[i] = Material.Stone;
                 ctx.Path[i] = true;
             }
@@ -45,7 +52,7 @@ public sealed class SubwayStationScene : IScene
         for (int b = b0; b < b1; b++)
             for (int a = a0; a < a1; a++)
             {
-                var (x, z) = _f.W(a, b);
+                var (x, z) = W(a, b);
                 for (int y = y0; y <= y1; y++) w.Set(x, y, z, blk);
             }
     }
@@ -77,11 +84,11 @@ public sealed class SubwayStationScene : IScene
             int mid = (t0 + t1) / 2;
             Fill(w, Hall0, Hall1, mid - 3, mid - 2, Pf - 5, Pf - 4, rail);
             Fill(w, Hall0, Hall1, mid + 2, mid + 3, Pf - 5, Pf - 4, rail);
-            ctx.Structures.Add(_f.Box("track", Hall0, t0, Hall1 - Hall0, t1 - t0, Pf - 6, Pf - 2));
+            ctx.Structures.Add(Box("track", Hall0, t0, Hall1 - Hall0, t1 - t0, Pf - 6, Pf - 2));
         }
         foreach (var (p0, p1) in platforms)
         {
-            ctx.Structures.Add(_f.Box("platform", Hall0, p0, Hall1 - Hall0, p1 - p0, Pf - 1, Pf - 1));
+            ctx.Structures.Add(Box("platform", Hall0, p0, Hall1 - Hall0, p1 - p0, Pf - 1, Pf - 1));
             // a yellow safety line along each platform edge
             foreach (var (t0, t1) in tracks)
             {
@@ -97,16 +104,16 @@ public sealed class SubwayStationScene : IScene
         }
         // the car on the first track, its floor level with the platform
         var (c0, c1) = tracks[0];
-        SceneTools.Place(ctx, "subway_car", _f.Origin(Hall0 + 46, c0 + (c1 - c0 - 10) / 2, 40, 10, Pf - 4), LocalFrame.Along(_f.FacingOf(1, 0)));
+        SceneTools.Place(ctx, "subway_car", Origin(Hall0 + 46, c0 + (c1 - c0 - 10) / 2, 40, 10, Pf - 4), LocalFrame.Along(_f.FacingOf(1, 0)));
         _spawnB = _island ? 96 : 110 + 3;
         int carMid = Hall0 + 66;
         _target = Center(carMid, c0 + (c1 - c0 - 10) / 2 + 10, Pf + 4);   // just off the car's side toward the start
         ctx.Landmark = new Landmark(_island ? "island_platform" : "side_platforms", Center((Hall0 + Hall1) / 2, (B0 + B1) / 2, Pf + 8));
-        ctx.Structures.Add(_f.Box("platform_hall", Hall0, B0, Hall1 - Hall0, B1 - B0, Pf, Pf + HallH - 1));
+        ctx.Structures.Add(Box("platform_hall", Hall0, B0, Hall1 - Hall0, B1 - B0, Pf, Pf + HallH - 1));
 
         // the ticket gates across the concourse, lanes of four between the cabinets
         for (int b = B0 + 4; b + 2 <= B1 - 2; b += 6)
-            SceneTools.Place(ctx, "turnstile", _f.Origin(ExitA - 3, b, 6, 2, Pf), LocalFrame.Along(_f.FacingOf(1, 0)));
+            SceneTools.Place(ctx, "turnstile", Origin(ExitA - 3, b, 6, 2, Pf), LocalFrame.Along(_f.FacingOf(1, 0)));
 
         Exits(ctx, wall, concrete);
         Office(ctx, wall, concrete);
@@ -114,7 +121,7 @@ public sealed class SubwayStationScene : IScene
         foreach (var (p0, p1) in platforms)
             for (int a = Hall0 + 6; a < Hall1 - 4; a += 16)
             {
-                var (x, z) = _f.W(a, (p0 + p1) / 2 + 3);
+                var (x, z) = W(a, (p0 + p1) / 2 + 3);
                 ctx.Props.Add(new Prop(PropKind.Lamp, x, z, 1f, ctx.ColorOf(Material.Metal), Pf));
             }
         SceneTools.Scatter(ctx, (x, z, mat, r) =>
@@ -145,7 +152,7 @@ public sealed class SubwayStationScene : IScene
             Fill(w, ExitA, ExitA + ExitW, b, b + 1, stand - 1, stand - 1, Block.Solid(ctx.Colors.Light, Material.Tile));
             Fill(w, ExitA, ExitA + ExitW, b, b + 1, stand, stand + 11, Block.Air);
             if (stand + 12 <= Ground - 1) Fill(w, ExitA, ExitA + ExitW, b, b + 1, stand + 12, stand + 12, concrete);
-            for (int a = ExitA; a < ExitA + ExitW; a++) ctx.Stairs[_f.I(a, b)] = true;
+            for (int a = ExitA; a < ExitA + ExitW; a++) ctx.Stairs[I(a, b)] = true;
             // where the cut opens in the ground, a waist-high wall on both sides
             if (stand + 12 > Ground)
                 foreach (int a in new[] { ExitA - 1, ExitA + ExitW })
@@ -162,8 +169,8 @@ public sealed class SubwayStationScene : IScene
                 foreach (int b in new[] { s0, s1 - 1 })
                     Fill(w, a, a + 1, b, b + 1, Ground, Ground + 11, rail);
         }
-        ctx.Structures.Add(_f.Box("exit_stairs", ExitA - 1, B1, ExitW + 2, rise + 3, Pf, Ground + 12));
-        ctx.Structures.Add(_f.Box("exit_ramp", ExitA - 1, B0 - 2 * rise - 2, ExitW + 2, 2 * rise + 2, Pf, Ground + 12));
+        ctx.Structures.Add(Box("exit_stairs", ExitA - 1, B1, ExitW + 2, rise + 3, Pf, Ground + 12));
+        ctx.Structures.Add(Box("exit_ramp", ExitA - 1, B0 - 2 * rise - 2, ExitW + 2, 2 * rise + 2, Pf, Ground + 12));
     }
 
     /// <summary>The station office past the platform's west end: a door from the platform, the photo on its north wall.</summary>
@@ -175,26 +182,26 @@ public sealed class SubwayStationScene : IScene
         Fill(w, Office0, Hall0 - 1, OfficeB0, OfficeB1, Pf - 1, Pf - 1, Block.Solid(ctx.ColorOf(Material.Wood), Material.Wood));
         int door = _island ? 98 : 109;
         Fill(w, Hall0 - 1, Hall0, door, door + 4, Pf, Pf + 8, Block.Air);
-        ctx.Structures.Add(_f.Box("doorway", Hall0 - 1, door, 1, 4, Pf, Pf + 8));
-        SceneTools.Place(ctx, "desk", _f.Origin(Office0 + 3, OfficeB1 - 6, 6, 4, Pf), LocalFrame.FrontTo(_f.FacingOf(0, -1)));
-        SceneTools.Place(ctx, "chair", _f.Origin(Office0 + 4, OfficeB1 - 10, 3, 3, Pf), LocalFrame.FrontTo(_f.FacingOf(0, 1)));
-        SceneTools.Place(ctx, "bookshelf", _f.Origin(Office0 + 1, OfficeB0 + 8, 2, 6, Pf), LocalFrame.FrontTo(_f.FacingOf(1, 0)));
-        ctx.Structures.Add(_f.Box("station_office", Office0, OfficeB0, Hall0 - 1 - Office0, OfficeB1 - OfficeB0, Pf, Pf + 10));
+        ctx.Structures.Add(Box("doorway", Hall0 - 1, door, 1, 4, Pf, Pf + 8));
+        SceneTools.Place(ctx, "desk", Origin(Office0 + 3, OfficeB1 - 6, 6, 4, Pf), LocalFrame.FrontTo(_f.FacingOf(0, -1)));
+        SceneTools.Place(ctx, "chair", Origin(Office0 + 4, OfficeB1 - 10, 3, 3, Pf), LocalFrame.FrontTo(_f.FacingOf(0, 1)));
+        SceneTools.Place(ctx, "bookshelf", Origin(Office0 + 1, OfficeB0 + 8, 2, 6, Pf), LocalFrame.FrontTo(_f.FacingOf(1, 0)));
+        ctx.Structures.Add(Box("station_office", Office0, OfficeB0, Hall0 - 1 - Office0, OfficeB1 - OfficeB0, Pf, Pf + 10));
     }
 
     BlockPos Center(int a, int b, int y)
     {
-        var (x, z) = _f.W(a, b);
+        var (x, z) = W(a, b);
         return new BlockPos(x, y, z);
     }
 
     public SceneView View(SceneContext ctx)
     {
-        var (sx, sz) = _f.W(Hall0 + 32, _spawnB);
+        var (sx, sz) = W(Hall0 + 32, _spawnB);
         var spawn = new BlockPos(sx, Pf, sz);
         // the photo on the office's south wall (row b = OfficeB0 − 1), facing north into the room: a look in through the
         // door from the platform runs away from that wall
-        var mural = LocalFrame.Spot(_f.W(Office0 + 2, OfficeB0 - 1), _f.W(Office0 + 11, OfficeB0 - 1), Pf + 2, _f.FacingOf(0, 1), 7, framed: true);
+        var mural = LocalFrame.Spot(W(Office0 + 2, OfficeB0 - 1), W(Office0 + 11, OfficeB0 - 1), Pf + 2, _f.FacingOf(0, 1), 7, framed: true);
         return new SceneView(spawn, _target, new[] { mural });
     }
 }

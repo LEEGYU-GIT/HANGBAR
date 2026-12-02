@@ -109,7 +109,16 @@ public sealed class CountryRoadScene : IScene
         var w = ctx.World;
         int stopB = Centre(_stopA) + Half + Shoulder + 2;
         // the bus stop faces the road across from the start: its open front toward −b
-        SceneTools.Place(ctx, "bus_stop", _f.Origin(_stopA, stopB, 12, 5, ctx.Surface[_f.I(_stopA + 6, stopB + 2)]), LocalFrame.FrontTo(_f.FacingOf(0, -1)));
+        int stopY = ctx.Surface[_f.I(_stopA + 6, stopB + 2)];
+        SceneTools.Place(ctx, "bus_stop", _f.Origin(_stopA, stopB, 12, 5, stopY), LocalFrame.FrontTo(_f.FacingOf(0, -1)));
+        // a second layer of boards behind the shelter's back wall carries the photo, so the open front never shows its back
+        uint boards = Block.Solid(ctx.ColorOf(Material.Wood), Material.Wood);
+        for (int a = _stopA + 1; a <= _stopA + 10; a++)
+        {
+            var (x, z) = _f.W(a, stopB + 5);
+            SceneTools.Support(w, x, z, 1, 1, stopY, boards);
+            for (int y = stopY; y <= stopY + 10; y++) w.Set(x, y, z, boards);
+        }
         int houseB = Centre(_houseA) - Half - Shoulder - 22;
         SceneTools.Place(ctx, "house_shell", _f.Origin(_houseA, houseB, 16, 12, SceneTools.MaxSurface(ctx, _f, _houseA, houseB, 16, 12)),
             LocalFrame.FrontTo(_f.FacingOf(0, 1)));
@@ -209,8 +218,8 @@ public sealed class CountryRoadScene : IScene
         int stopB = Centre(_stopA) + Half + Shoulder + 2, stopY = ctx.Surface[_f.I(_stopA + 6, stopB + 2)];
         var candidates = new List<MuralSpot>
         {
-            // the bus stop's back wall, facing the fields away from the road
-            LocalFrame.Spot(_f.W(_stopA + 1, stopB + 4), _f.W(_stopA + 10, stopB + 4), stopY + 1, away, 9),
+            // the boards behind the bus stop's back wall, facing the fields away from the road
+            LocalFrame.Spot(_f.W(_stopA + 1, stopB + 5), _f.W(_stopA + 10, stopB + 5), stopY + 1, away, 9),
         };
         int houseB = Centre(_houseA) - Half - Shoulder - 22, houseY = SceneTools.MaxSurface(ctx, _f, _houseA, houseB, 16, 12);
         // the farmhouse's back wall, facing away from the road (its front faces +b)

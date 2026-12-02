@@ -13,15 +13,17 @@ namespace Hangbar.Core.World.Gen;
 public sealed class TrainStationScene : IScene
 {
     const int N = SceneContext.Size, Ground = 57, Deck = 4, Plat = Ground + Deck, Edge = SceneContext.EdgeBand;
-    const int StationA = 100, StationB = 48, StationL = 48, StationD = 20, HallP = 36;
+    const int StationB = 48, StationL = 48, StationD = 20, HallP = 36;
     const int P1From = 68, P1To = 80, P2From = 104, P2To = 116;
-    const int StairA = 85, Rise = 15, BridgeA = 100, BridgeW = 6, Stair1B = 72, Stair2B = 107, StairW = 6;
+    const int Rise = 15, BridgeW = 6, Stair1B = 72, Stair2B = 107, StairW = 6;
     static readonly (int From, int To)[] Tracks = { (80, 92), (92, 104), (116, 128), (128, 140) };
 
     public Scene Kind => Scene.TrainStation;
 
     LocalFrame _f;
     int _landmark;
+    int StationA, StairA;          // by seed: where the station stands along the tracks, where the footbridge climbs
+    int BridgeA => StairA + Rise;
     RoadInfo _road = null!;
     MuralSpot? _mural;
 
@@ -30,6 +32,8 @@ public sealed class TrainStationScene : IScene
         var rng = ctx.Rng;
         _f = new LocalFrame(rng.NextInt(0, 4));
         _landmark = rng.NextInt(0, 3);
+        StationA = rng.NextInt(70, 127);
+        StairA = rng.NextInt(36, 129);
         Array.Fill(ctx.Surface, Ground);
         for (int i = 0; i < N * N; i++) { ctx.NoCaves[i] = true; ctx.TopMaterial[i] = Material.Grass; }
         _road = Streets.Road(ctx, _f, 0, N, 22, 2, 6);
@@ -98,8 +102,9 @@ public sealed class TrainStationScene : IScene
                 if (t0 == p1) Fill(w, Edge, N - Edge, p1 - 2, p1 - 1, Plat - 1, Plat - 1, line);
             }
             // canopies over the platforms, clear of the footbridge stairs
-            foreach (var (c0, c1) in new[] { (24, 80), (112, 168) })
-                SceneTools.Place(ctx, "platform_canopy", _f.Origin(c0, (p0 + p1) / 2 - 5, c1 - c0, 10, Plat), LocalFrame.Along(_f.FacingOf(1, 0)),
+            foreach (var (c0, c1) in new[] { (24, StairA - 4), (BridgeA + BridgeW + 4, 168) })
+                if (c1 - c0 >= 16)
+                    SceneTools.Place(ctx, "platform_canopy", _f.Origin(c0, (p0 + p1) / 2 - 5, c1 - c0, 10, Plat), LocalFrame.Along(_f.FacingOf(1, 0)),
                     new PlaceOptions(StretchTo: c1 - c0));
         }
 

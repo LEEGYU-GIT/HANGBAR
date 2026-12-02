@@ -155,13 +155,14 @@ public sealed class AlleyScene : IScene
             }
             case 1:
             {
-                Fill(_sqA - 3, b0 + 6, 7, 7, y, y + 2, stone);
-                Fill(_sqA - 2, b0 + 7, 5, 5, y - 2, y + 2, Block.Air);
-                Fill(_sqA - 2, b0 + 7, 5, 5, y - 4, y - 3, Block.Water);
-                Fill(_sqA - 3, b0 + 6, 1, 1, y + 3, y + 10, wood); Fill(_sqA + 3, b0 + 12, 1, 1, y + 3, y + 10, wood);
-                Fill(_sqA - 3, b0 + 12, 1, 1, y + 3, y + 10, wood); Fill(_sqA + 3, b0 + 6, 1, 1, y + 3, y + 10, wood);
+                // a low rim (two blocks) round a shallow pool at ground level: whoever climbs in gets out with one jump
+                Fill(_sqA - 3, b0 + 6, 7, 7, y, y + 1, stone);
+                Fill(_sqA - 2, b0 + 7, 5, 5, y - 1, y + 1, Block.Air);
+                Fill(_sqA - 2, b0 + 7, 5, 5, y - 1, y - 1, Block.Water);
+                Fill(_sqA - 3, b0 + 6, 1, 1, y + 2, y + 10, wood); Fill(_sqA + 3, b0 + 12, 1, 1, y + 2, y + 10, wood);
+                Fill(_sqA - 3, b0 + 12, 1, 1, y + 2, y + 10, wood); Fill(_sqA + 3, b0 + 6, 1, 1, y + 2, y + 10, wood);
                 Fill(_sqA - 4, b0 + 5, 9, 9, y + 11, y + 11, Block.Solid(ctx.Colors.Accent, Material.Wood));
-                ctx.Structures.Add(_f.Box("well", _sqA - 4, b0 + 5, 9, 9, y - 4, y + 11));
+                ctx.Structures.Add(_f.Box("well", _sqA - 4, b0 + 5, 9, 9, y - 1, y + 11));
                 ctx.Landmark = new Landmark("well", Center(_sqA, b0 + 9, y + 6));
                 break;
             }

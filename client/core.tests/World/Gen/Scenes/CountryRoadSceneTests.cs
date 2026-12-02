@@ -47,4 +47,17 @@ public class CountryRoadSceneTests : SceneContract
 
     [Fact]
     public void Trees_line_the_road() => Assert.True(World.Props.Count(p => p.Kind == PropKind.Tree) >= 25);
+
+    [Fact]
+    public void The_photo_hangs_on_a_scene_spot_for_most_seeds()
+    {
+        // the spare wall is the last resort: across thirty seeds the bus stop or the farmhouse should nearly always take it
+        var fell = new List<ulong>();
+        for (ulong seed = 1; seed <= 30; seed++)
+        {
+            var m = SceneKit.Make(Kind, seed).Mural;
+            if ((m.Width, m.Height) == (HiddenMural.FallbackWidth, HiddenMural.FallbackHeight) && !m.Framed) fell.Add(seed);
+        }
+        Assert.True(fell.Count <= 2, $"fell back to the spare wall on seeds {string.Join(",", fell)}");
+    }
 }
